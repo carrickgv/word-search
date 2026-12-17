@@ -12,5 +12,5 @@ dependencyResolutionManagement {
         mavenCentral()
     }
 }
-rootProject.name = "WordSeeker"
+rootProject.name = "WordSafari"
 include(":app")

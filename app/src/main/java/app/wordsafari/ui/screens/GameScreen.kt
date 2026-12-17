@@ -1,4 +1,4 @@
-package app.wordseeker.ui.screens
+package app.wordsafari.ui.screens
 
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.core.Animatable
@@ -76,14 +76,14 @@ import androidx.compose.ui.unit.sp
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
 import androidx.lifecycle.compose.LocalLifecycleOwner
-import app.wordseeker.game.GameState
-import app.wordseeker.ui.AppViewModel
-import app.wordseeker.ui.Completion
-import app.wordseeker.ui.components.Confetti
-import app.wordseeker.ui.components.Pill
-import app.wordseeker.ui.components.Stars
-import app.wordseeker.ui.components.formatTime
-import app.wordseeker.ui.theme.HighlightColors
+import app.wordsafari.game.GameState
+import app.wordsafari.ui.AppViewModel
+import app.wordsafari.ui.Completion
+import app.wordsafari.ui.components.Confetti
+import app.wordsafari.ui.components.Pill
+import app.wordsafari.ui.components.Stars
+import app.wordsafari.ui.components.formatTime
+import app.wordsafari.ui.theme.HighlightColors
 import kotlinx.coroutines.delay
 import java.time.LocalDate
 import java.time.format.DateTimeFormatter
@@ -275,7 +275,7 @@ private fun StatusLine(g: GameState, preview: String?, lastFound: String?) {
 private fun GridCard(
     g: GameState,
     hapticsOn: Boolean,
-    onSubmit: (app.wordseeker.game.Selection) -> Int?,
+    onSubmit: (app.wordsafari.game.Selection) -> Int?,
     onPreview: (String?) -> Unit,
     onResume: () -> Unit,
     modifier: Modifier,

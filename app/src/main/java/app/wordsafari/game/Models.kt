@@ -1,4 +1,4 @@
-package app.wordseeker.game
+package app.wordsafari.game
 
 import kotlin.math.abs
 import kotlin.math.max

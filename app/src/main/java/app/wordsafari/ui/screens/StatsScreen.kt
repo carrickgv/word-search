@@ -1,4 +1,4 @@
-package app.wordseeker.ui.screens
+package app.wordsafari.ui.screens
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -35,13 +35,13 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import app.wordseeker.data.WordBank
-import app.wordseeker.game.Difficulty
-import app.wordseeker.ui.AppViewModel
-import app.wordseeker.ui.components.ScreenTopBar
-import app.wordseeker.ui.components.StatTile
-import app.wordseeker.ui.components.formatDuration
-import app.wordseeker.ui.components.formatTime
+import app.wordsafari.data.WordBank
+import app.wordsafari.game.Difficulty
+import app.wordsafari.ui.AppViewModel
+import app.wordsafari.ui.components.ScreenTopBar
+import app.wordsafari.ui.components.StatTile
+import app.wordsafari.ui.components.formatDuration
+import app.wordsafari.ui.components.formatTime
 
 @Composable
 fun StatsScreen(vm: AppViewModel) {

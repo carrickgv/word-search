@@ -1,4 +1,4 @@
-package app.wordseeker
+package app.wordsafari
 
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
@@ -11,9 +11,9 @@ import androidx.compose.ui.test.performTouchInput
 import androidx.compose.ui.test.swipe
 import androidx.compose.ui.test.click
 import androidx.lifecycle.ViewModelProvider
-import app.wordseeker.data.WordBank
-import app.wordseeker.game.Selection
-import app.wordseeker.ui.AppViewModel
+import app.wordsafari.data.WordBank
+import app.wordsafari.game.Selection
+import app.wordsafari.ui.AppViewModel
 import com.github.takahirom.roborazzi.captureRoboImage
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotNull

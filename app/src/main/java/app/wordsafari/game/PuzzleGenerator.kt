@@ -1,4 +1,4 @@
-package app.wordseeker.game
+package app.wordsafari.game
 
 import java.text.Normalizer
 import kotlin.random.Random

@@ -1,8 +1,8 @@
-package app.wordseeker.data
+package app.wordsafari.data
 
-import app.wordseeker.game.Difficulty
-import app.wordseeker.game.PuzzleGenerator
-import app.wordseeker.game.Puzzle
+import app.wordsafari.game.Difficulty
+import app.wordsafari.game.PuzzleGenerator
+import app.wordsafari.game.Puzzle
 import java.time.DayOfWeek
 import java.time.LocalDate
 import kotlin.random.Random

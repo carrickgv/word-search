@@ -1,14 +1,14 @@
-package app.wordseeker.data
+package app.wordsafari.data
 
 import android.content.Context
-import app.wordseeker.game.Cell
-import app.wordseeker.game.Difficulty
-import app.wordseeker.game.Direction
-import app.wordseeker.game.FoundWord
-import app.wordseeker.game.GameState
-import app.wordseeker.game.PlacedWord
-import app.wordseeker.game.Puzzle
-import app.wordseeker.game.Selection
+import app.wordsafari.game.Cell
+import app.wordsafari.game.Difficulty
+import app.wordsafari.game.Direction
+import app.wordsafari.game.FoundWord
+import app.wordsafari.game.GameState
+import app.wordsafari.game.PlacedWord
+import app.wordsafari.game.Puzzle
+import app.wordsafari.game.Selection
 import org.json.JSONArray
 import org.json.JSONObject
 import java.time.LocalDate
@@ -16,7 +16,7 @@ import java.time.LocalDate
 data class Settings(
     /** 0 = follow system, 1 = light, 2 = dark */
     val themeMode: Int = 0,
-    val palette: String = "ocean",
+    val palette: String = "safari",
     val haptics: Boolean = true,
     val showTimer: Boolean = true,
     val keepScreenOn: Boolean = true,
@@ -78,12 +78,12 @@ data class CustomPuzzle(
 )
 
 class Storage(context: Context) {
-    private val prefs = context.getSharedPreferences("word_seeker", Context.MODE_PRIVATE)
+    private val prefs = context.getSharedPreferences("word_safari", Context.MODE_PRIVATE)
 
     // ---------- settings ----------
     fun loadSettings(): Settings = Settings(
         themeMode = prefs.getInt("themeMode", 0),
-        palette = prefs.getString("palette", "ocean") ?: "ocean",
+        palette = prefs.getString("palette", "safari") ?: "safari",
         haptics = prefs.getBoolean("haptics", true),
         showTimer = prefs.getBoolean("showTimer", true),
         keepScreenOn = prefs.getBoolean("keepScreenOn", true),

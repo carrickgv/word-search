@@ -1,4 +1,4 @@
-package app.wordseeker.ui
+package app.wordsafari.ui
 
 import android.app.Activity
 import androidx.activity.compose.BackHandler
@@ -34,17 +34,17 @@ import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.core.view.WindowCompat
-import app.wordseeker.ui.screens.CategoriesScreen
-import app.wordseeker.ui.screens.CustomScreen
-import app.wordseeker.ui.screens.DailyScreen
-import app.wordseeker.ui.screens.GameScreen
-import app.wordseeker.ui.screens.HomeScreen
-import app.wordseeker.ui.screens.SettingsScreen
-import app.wordseeker.ui.screens.StatsScreen
-import app.wordseeker.ui.theme.LocalExtraColors
+import app.wordsafari.ui.screens.CategoriesScreen
+import app.wordsafari.ui.screens.CustomScreen
+import app.wordsafari.ui.screens.DailyScreen
+import app.wordsafari.ui.screens.GameScreen
+import app.wordsafari.ui.screens.HomeScreen
+import app.wordsafari.ui.screens.SettingsScreen
+import app.wordsafari.ui.screens.StatsScreen
+import app.wordsafari.ui.theme.LocalExtraColors
 
 @Composable
-fun WordSeekerApp(vm: AppViewModel, onExit: () -> Unit) {
+fun WordSafariApp(vm: AppViewModel, onExit: () -> Unit) {
     val screen = vm.screen
     val dark = LocalExtraColors.current.isDark
 
@@ -94,7 +94,7 @@ fun WordSeekerApp(vm: AppViewModel, onExit: () -> Unit) {
     if (vm.showOnboarding) {
         AlertDialog(
             onDismissRequest = { vm.dismissOnboarding() },
-            title = { Text("Welcome to Word Seeker!") },
+            title = { Text("Welcome to Word Safari!") },
             text = {
                 Column(verticalArrangement = Arrangement.spacedBy(14.dp)) {
                     Tip("👆", "Swipe across a word in any direction to circle it.")

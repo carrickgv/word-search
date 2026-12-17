@@ -1,4 +1,4 @@
-package app.wordseeker.ui.components
+package app.wordsafari.ui.components
 
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.layout.fillMaxSize
@@ -13,7 +13,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.drawscope.rotate
-import app.wordseeker.ui.theme.HighlightColors
+import app.wordsafari.ui.theme.HighlightColors
 import kotlin.math.sin
 import kotlin.random.Random
 

@@ -11,11 +11,11 @@
         android:roundIcon="@mipmap/ic_launcher"
         android:label="@string/app_name"
         android:supportsRtl="true"
-        android:theme="@style/Theme.WordSeeker">
+        android:theme="@style/Theme.WordSafari">
         <activity
             android:name=".MainActivity"
             android:exported="true"
-            android:theme="@style/Theme.WordSeeker.Starting"
+            android:theme="@style/Theme.WordSafari.Starting"
             android:windowSoftInputMode="adjustResize">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />

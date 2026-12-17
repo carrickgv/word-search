@@ -1,4 +1,4 @@
-package app.wordseeker.ui.screens
+package app.wordsafari.ui.screens
 
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.FastOutSlowInEasing
@@ -38,11 +38,11 @@ import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.drawText
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.rememberTextMeasurer
-import app.wordseeker.game.Cell
-import app.wordseeker.game.GameState
-import app.wordseeker.game.Selection
-import app.wordseeker.ui.theme.HighlightColors
-import app.wordseeker.ui.theme.LocalExtraColors
+import app.wordsafari.game.Cell
+import app.wordsafari.game.GameState
+import app.wordsafari.game.Selection
+import app.wordsafari.ui.theme.HighlightColors
+import app.wordsafari.ui.theme.LocalExtraColors
 import kotlin.math.PI
 import kotlin.math.atan2
 import kotlin.math.hypot

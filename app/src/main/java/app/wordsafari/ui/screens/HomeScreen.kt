@@ -1,4 +1,4 @@
-package app.wordseeker.ui.screens
+package app.wordsafari.ui.screens
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -48,13 +48,13 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import app.wordseeker.data.WordBank
-import app.wordseeker.ui.AppViewModel
-import app.wordseeker.ui.Screen
-import app.wordseeker.ui.components.DifficultySelector
-import app.wordseeker.ui.components.Pill
-import app.wordseeker.ui.components.formatTime
-import app.wordseeker.ui.components.gradientBrush
+import app.wordsafari.data.WordBank
+import app.wordsafari.ui.AppViewModel
+import app.wordsafari.ui.Screen
+import app.wordsafari.ui.components.DifficultySelector
+import app.wordsafari.ui.components.Pill
+import app.wordsafari.ui.components.formatTime
+import app.wordsafari.ui.components.gradientBrush
 import java.time.LocalTime
 import java.time.format.DateTimeFormatter
 
@@ -87,7 +87,7 @@ fun HomeScreen(vm: AppViewModel) {
                             color = Color.White.copy(alpha = 0.85f),
                             style = MaterialTheme.typography.titleMedium,
                         )
-                        Text("Word Seeker", color = Color.White, style = MaterialTheme.typography.headlineLarge)
+                        Text("Word Safari", color = Color.White, style = MaterialTheme.typography.headlineLarge)
                     }
                     IconButton(onClick = { vm.navigate(Screen.Settings) }) {
                         Icon(Icons.Rounded.Settings, contentDescription = "Settings", tint = Color.White)

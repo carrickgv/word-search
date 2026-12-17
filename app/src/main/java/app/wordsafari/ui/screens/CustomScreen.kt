@@ -1,4 +1,4 @@
-package app.wordseeker.ui.screens
+package app.wordsafari.ui.screens
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -46,12 +46,12 @@ import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import app.wordseeker.data.CustomPuzzle
-import app.wordseeker.game.Difficulty
-import app.wordseeker.game.PuzzleGenerator
-import app.wordseeker.ui.AppViewModel
-import app.wordseeker.ui.components.DifficultySelector
-import app.wordseeker.ui.components.ScreenTopBar
+import app.wordsafari.data.CustomPuzzle
+import app.wordsafari.game.Difficulty
+import app.wordsafari.game.PuzzleGenerator
+import app.wordsafari.ui.AppViewModel
+import app.wordsafari.ui.components.DifficultySelector
+import app.wordsafari.ui.components.ScreenTopBar
 
 private fun parseWords(raw: String): List<String> =
     raw.split(',', '\n', ';')

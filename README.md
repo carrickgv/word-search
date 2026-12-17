@@ -1,4 +1,4 @@
-# Word Seeker
+# Word Safari
 
 A polished, offline word search game for Android, built with Kotlin and Jetpack Compose.
 
@@ -9,8 +9,8 @@ A polished, offline word search game for Android, built with Kotlin and Jetpack 
 
 ## Install
 
-1. Open the repository's **Releases** page on your phone and download the newest `WordSeeker-*.apk`
-   (or grab the `WordSeeker-apk` artifact from the latest **Actions → Build APK** run).
+1. Open the repository's **Releases** page on your phone and download the newest `WordSafari-*.apk`
+   (or grab the `WordSafari-apk` artifact from the latest **Actions → Build APK** run).
 2. Open the file. If Android asks, allow your browser/file manager to "install unknown apps".
 3. Every new build is signed with the same key, so it installs as an update over the old one and keeps your progress.
 

@@ -9,11 +9,11 @@ plugins {
 val buildNumber = (System.getenv("VERSION_CODE") ?: "1").toInt()
 
 android {
-    namespace = "app.wordseeker"
+    namespace = "app.wordsafari"
     compileSdk = 35
 
     defaultConfig {
-        applicationId = "app.wordseeker"
+        applicationId = "app.wordsafari"
         minSdk = 26
         targetSdk = 35
         versionCode = buildNumber

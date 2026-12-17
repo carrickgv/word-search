@@ -1,4 +1,4 @@
-package app.wordseeker
+package app.wordsafari
 
 import android.graphics.Color
 import android.os.Bundle
@@ -8,9 +8,9 @@ import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.viewModels
 import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
-import app.wordseeker.ui.AppViewModel
-import app.wordseeker.ui.WordSeekerApp
-import app.wordseeker.ui.theme.WordSeekerTheme
+import app.wordsafari.ui.AppViewModel
+import app.wordsafari.ui.WordSafariApp
+import app.wordsafari.ui.theme.WordSafariTheme
 
 class MainActivity : ComponentActivity() {
     private val vm: AppViewModel by viewModels()
@@ -23,8 +23,8 @@ class MainActivity : ComponentActivity() {
             navigationBarStyle = SystemBarStyle.auto(Color.TRANSPARENT, Color.TRANSPARENT),
         )
         setContent {
-            WordSeekerTheme(themeMode = vm.settings.themeMode, paletteId = vm.settings.palette) {
-                WordSeekerApp(vm, onExit = { finish() })
+            WordSafariTheme(themeMode = vm.settings.themeMode, paletteId = vm.settings.palette) {
+                WordSafariApp(vm, onExit = { finish() })
             }
         }
     }

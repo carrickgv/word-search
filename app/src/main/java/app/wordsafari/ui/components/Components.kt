@@ -1,4 +1,4 @@
-package app.wordseeker.ui.components
+package app.wordsafari.ui.components
 
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.foundation.background
@@ -36,8 +36,8 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
-import app.wordseeker.game.Difficulty
-import app.wordseeker.ui.theme.LocalExtraColors
+import app.wordsafari.game.Difficulty
+import app.wordsafari.ui.theme.LocalExtraColors
 
 fun formatTime(seconds: Int): String {
     val h = seconds / 3600

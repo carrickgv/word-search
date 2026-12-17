@@ -1,4 +1,4 @@
-package app.wordseeker.ui.screens
+package app.wordsafari.ui.screens
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -42,11 +42,11 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import app.wordseeker.data.WordBank
-import app.wordseeker.ui.AppViewModel
-import app.wordseeker.ui.components.ScreenTopBar
-import app.wordseeker.ui.components.StatTile
-import app.wordseeker.ui.components.formatTime
+import app.wordsafari.data.WordBank
+import app.wordsafari.ui.AppViewModel
+import app.wordsafari.ui.components.ScreenTopBar
+import app.wordsafari.ui.components.StatTile
+import app.wordsafari.ui.components.formatTime
 import java.time.LocalDate
 import java.time.YearMonth
 import java.time.format.DateTimeFormatter

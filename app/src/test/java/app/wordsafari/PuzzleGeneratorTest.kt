@@ -1,13 +1,13 @@
-package app.wordseeker
+package app.wordsafari
 
-import app.wordseeker.data.WordBank
-import app.wordseeker.game.Cell
-import app.wordseeker.game.Difficulty
-import app.wordseeker.game.Direction
-import app.wordseeker.game.GameState
-import app.wordseeker.game.Matcher
-import app.wordseeker.game.PuzzleGenerator
-import app.wordseeker.game.Selection
+import app.wordsafari.data.WordBank
+import app.wordsafari.game.Cell
+import app.wordsafari.game.Difficulty
+import app.wordsafari.game.Direction
+import app.wordsafari.game.GameState
+import app.wordsafari.game.Matcher
+import app.wordsafari.game.PuzzleGenerator
+import app.wordsafari.game.Selection
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertNull

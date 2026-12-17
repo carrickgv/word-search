@@ -1,4 +1,4 @@
-package app.wordseeker.ui.theme
+package app.wordsafari.ui.theme
 
 import android.os.Build
 import androidx.compose.foundation.isSystemInDarkTheme
@@ -27,6 +27,7 @@ data class AppPalette(
 )
 
 val Palettes = listOf(
+    AppPalette("safari", "Safari", Color(0xFFC25E00), Color(0xFF2B8A3E), Color(0xFF1971C2)),
     AppPalette("ocean", "Ocean", Color(0xFF3B5BDB), Color(0xFF0CA678), Color(0xFFF59F00)),
     AppPalette("sunset", "Sunset", Color(0xFFE8590C), Color(0xFFD6336C), Color(0xFF7048E8)),
     AppPalette("forest", "Forest", Color(0xFF2F9E44), Color(0xFF1098AD), Color(0xFFE67700)),
@@ -120,7 +121,7 @@ private val AppTypography = Typography().run {
 }
 
 @Composable
-fun WordSeekerTheme(themeMode: Int, paletteId: String, content: @Composable () -> Unit) {
+fun WordSafariTheme(themeMode: Int, paletteId: String, content: @Composable () -> Unit) {
     val dark = when (themeMode) {
         1 -> false
         2 -> true

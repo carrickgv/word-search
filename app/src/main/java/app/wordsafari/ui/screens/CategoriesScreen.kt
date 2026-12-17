@@ -1,4 +1,4 @@
-package app.wordseeker.ui.screens
+package app.wordsafari.ui.screens
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -32,12 +32,12 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import app.wordseeker.data.Category
-import app.wordseeker.data.WordBank
-import app.wordseeker.ui.AppViewModel
-import app.wordseeker.ui.components.DifficultySelector
-import app.wordseeker.ui.components.ScreenTopBar
-import app.wordseeker.ui.theme.HighlightColors
+import app.wordsafari.data.Category
+import app.wordsafari.data.WordBank
+import app.wordsafari.ui.AppViewModel
+import app.wordsafari.ui.components.DifficultySelector
+import app.wordsafari.ui.components.ScreenTopBar
+import app.wordsafari.ui.theme.HighlightColors
 
 @Composable
 fun CategoriesScreen(vm: AppViewModel) {

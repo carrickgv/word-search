@@ -1,4 +1,4 @@
-package app.wordseeker.ui.screens
+package app.wordsafari.ui.screens
 
 import android.os.Build
 import androidx.compose.foundation.background
@@ -45,10 +45,10 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
-import app.wordseeker.ui.AppViewModel
-import app.wordseeker.ui.components.ScreenTopBar
-import app.wordseeker.ui.theme.DYNAMIC_PALETTE
-import app.wordseeker.ui.theme.Palettes
+import app.wordsafari.ui.AppViewModel
+import app.wordsafari.ui.components.ScreenTopBar
+import app.wordsafari.ui.theme.DYNAMIC_PALETTE
+import app.wordsafari.ui.theme.Palettes
 
 @Composable
 fun SettingsScreen(vm: AppViewModel) {
@@ -97,7 +97,7 @@ fun SettingsScreen(vm: AppViewModel) {
                         "Match wallpaper colours",
                         "Use Material You dynamic colour",
                         s.palette == DYNAMIC_PALETTE,
-                    ) { on -> vm.updateSettings { copy(palette = if (on) DYNAMIC_PALETTE else "ocean") } }
+                    ) { on -> vm.updateSettings { copy(palette = if (on) DYNAMIC_PALETTE else "safari") } }
                 }
             }
 
@@ -129,7 +129,7 @@ fun SettingsScreen(vm: AppViewModel) {
                     runCatching { ctx.packageManager.getPackageInfo(ctx.packageName, 0).versionName }.getOrNull() ?: ""
                 }
                 Text(
-                    "Word Seeker $version · works fully offline, no ads, no tracking",
+                    "Word Safari $version · works fully offline, no ads, no tracking",
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
