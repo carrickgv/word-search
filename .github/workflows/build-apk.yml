@@ -31,6 +31,8 @@ jobs:
           ./gradlew --no-daemon assembleRelease
           mkdir -p dist
           cp app/build/outputs/apk/release/app-release.apk "dist/WordSafari-1.0.${{ github.run_number }}.apk"
+          # Same file under a fixed name, so .../releases/latest/download/WordSafari.apk always works.
+          cp app/build/outputs/apk/release/app-release.apk dist/WordSafari.apk
 
       - name: Upload APK artifact
         uses: actions/upload-artifact@v4
@@ -45,7 +47,8 @@ jobs:
           name: Word Safari 1.0.${{ github.run_number }}
           target_commitish: ${{ github.sha }}
           prerelease: ${{ github.ref_name != github.event.repository.default_branch }}
+          make_latest: ${{ github.ref_name == github.event.repository.default_branch }}
           files: dist/*.apk
           body: |
-            Download the APK below on your Android phone and open it to install.
+            Download **WordSafari.apk** below on your Android phone and open it to install.
             Built from `${{ github.ref_name }}` @ ${{ github.sha }}.

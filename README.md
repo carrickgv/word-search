@@ -9,9 +9,11 @@ A polished, offline word search game for Android, built with Kotlin and Jetpack 
 
 ## Install
 
-1. Open the repository's **Releases** page on your phone and download the newest `WordSafari-*.apk`
-   (or grab the `WordSafari-apk` artifact from the latest **Actions → Build APK** run).
-2. Open the file. If Android asks, allow your browser/file manager to "install unknown apps".
+**Download link (always the newest version):**
+https://github.com/carrickgv/word-search/releases/latest/download/WordSafari.apk
+
+1. Open the link on an Android phone. The app downloads.
+2. Tap the downloaded file. If Android asks, allow your browser to "install unknown apps", then tap **Install**.
 3. Every new build is signed with the same key, so it installs as an update over the old one and keeps your progress.
 
 Requires Android 8.0 (API 26) or newer.
