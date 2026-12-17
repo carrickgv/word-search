@@ -25,6 +25,7 @@ import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -235,7 +236,7 @@ private fun GameTopBar(g: GameState, showTimer: Boolean, onBack: () -> Unit, onP
 
 @Composable
 private fun StatusLine(g: GameState, preview: String?, lastFound: String?) {
-    Box(Modifier.fillMaxWidth().height(44.dp), contentAlignment = Alignment.Center) {
+    Box(Modifier.fillMaxWidth().heightIn(min = 44.dp), contentAlignment = Alignment.Center) {
         val state = when {
             preview != null && preview.length > 1 -> "p:$preview"
             lastFound != null -> "f:$lastFound"
@@ -443,14 +444,14 @@ private fun CompletionOverlay(c: Completion, g: GameState, onNext: () -> Unit, o
                     )
                 }
                 Spacer(Modifier.height(22.dp))
-                Button(onClick = onNext, modifier = Modifier.fillMaxWidth().height(52.dp)) {
+                Button(onClick = onNext, modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp)) {
                     Text(if (c.isDaily) "Done" else "Next Puzzle")
                 }
                 Spacer(Modifier.height(8.dp))
                 if (c.isDaily) {
                     TextButton(onClick = onHome) { Text("Home") }
                 } else {
-                    OutlinedButton(onClick = onHome, modifier = Modifier.fillMaxWidth().height(48.dp)) { Text("Home") }
+                    OutlinedButton(onClick = onHome, modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)) { Text("Home") }
                 }
             }
         }

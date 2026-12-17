@@ -39,7 +39,9 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.MutableState
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.ui.unit.TextUnit
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.draw.drawWithContent
 import app.wordsafari.game.Difficulty
@@ -88,8 +90,16 @@ fun ScreenTopBar(title: String, onBack: () -> Unit, actions: @Composable RowScop
 
 /** Single-line text that steps its size down to fit, so large text settings never wrap or clip labels. */
 @Composable
-fun FitText(text: String, style: TextStyle, color: Color, modifier: Modifier = Modifier) {
-    var fontSize by remember(text, style) { mutableStateOf(style.fontSize) }
+fun FitText(
+    text: String,
+    style: TextStyle,
+    color: Color,
+    modifier: Modifier = Modifier,
+    /** Pass the same state to several labels to shrink them together, so they stay the same size. */
+    sharedSize: MutableState<TextUnit>? = null,
+) {
+    val ownSize = remember(text, style) { mutableStateOf(style.fontSize) }
+    var fontSize by (sharedSize ?: ownSize)
     var ready by remember(text, style) { mutableStateOf(false) }
     Text(
         text,
@@ -100,7 +110,12 @@ fun FitText(text: String, style: TextStyle, color: Color, modifier: Modifier = M
         softWrap = false,
         textAlign = TextAlign.Center,
         onTextLayout = { result ->
-            if (result.didOverflowWidth && fontSize.value > 6f) fontSize = (fontSize.value - 0.5f).sp else ready = true
+            when {
+                result.didOverflowWidth && fontSize.value > 6f -> fontSize = (fontSize.value - 0.5f).sp
+                // Another label in the group shrank the shared size: lay out again before showing.
+                result.layoutInput.style.fontSize != fontSize -> Unit
+                else -> ready = true
+            }
         },
     )
 }
@@ -112,12 +127,15 @@ fun DifficultySelector(selected: Difficulty, onSelect: (Difficulty) -> Unit, mod
         shape = RoundedCornerShape(16.dp),
         color = MaterialTheme.colorScheme.surfaceContainerHigh,
     ) {
+        val labelStyle = MaterialTheme.typography.labelLarge
+        val sharedSize = remember(labelStyle) { mutableStateOf(labelStyle.fontSize) }
         Row(Modifier.padding(4.dp), horizontalArrangement = Arrangement.spacedBy(4.dp)) {
             Difficulty.entries.forEach { d ->
                 val isSel = d == selected
                 Box(
                     Modifier
-                        .weight(1f)
+                        // Longer labels ("Medium") get proportionally more room.
+                        .weight(d.label.length + 2f)
                         .clip(RoundedCornerShape(12.dp))
                         .background(if (isSel) MaterialTheme.colorScheme.primary else Color.Transparent)
                         .clickable { onSelect(d) }
@@ -126,7 +144,8 @@ fun DifficultySelector(selected: Difficulty, onSelect: (Difficulty) -> Unit, mod
                 ) {
                     FitText(
                         d.label,
-                        style = MaterialTheme.typography.labelLarge,
+                        sharedSize = sharedSize,
+                        style = labelStyle,
                         color = if (isSel) MaterialTheme.colorScheme.onPrimary else MaterialTheme.colorScheme.onSurfaceVariant,
                     )
                 }

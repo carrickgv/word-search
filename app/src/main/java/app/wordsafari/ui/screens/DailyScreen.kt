@@ -12,6 +12,7 @@ import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.widthIn
@@ -158,7 +159,7 @@ fun DailyScreen(vm: AppViewModel) {
                         color = if (time != null) MaterialTheme.colorScheme.secondary else MaterialTheme.colorScheme.onSurfaceVariant,
                     )
                     Spacer(Modifier.height(14.dp))
-                    Button(onClick = { vm.startDaily(selectedDate) }, modifier = Modifier.fillMaxWidth().height(50.dp)) {
+                    Button(onClick = { vm.startDaily(selectedDate) }, modifier = Modifier.fillMaxWidth().heightIn(min = 50.dp)) {
                         Text(if (time != null) "Play Again" else "Play")
                     }
                 }

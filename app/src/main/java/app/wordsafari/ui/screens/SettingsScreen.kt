@@ -74,6 +74,7 @@ fun SettingsScreen(vm: AppViewModel) {
                 Text("Text size", style = MaterialTheme.typography.titleSmall)
                 Spacer(Modifier.height(8.dp))
                 val sizes = listOf("Standard", "Large", "Extra large")
+                val sizeLabel = remember(s.textSize) { mutableStateOf(androidx.compose.ui.unit.TextUnit.Unspecified) }
                 SingleChoiceSegmentedButtonRow(Modifier.fillMaxWidth()) {
                     sizes.forEachIndexed { i, label ->
                         SegmentedButton(
@@ -81,7 +82,12 @@ fun SettingsScreen(vm: AppViewModel) {
                             onClick = { vm.updateSettings { copy(textSize = i) } },
                             shape = SegmentedButtonDefaults.itemShape(i, sizes.size),
                             icon = {},
-                        ) { FitText(label, MaterialTheme.typography.labelLarge, MaterialTheme.colorScheme.onSurface) }
+                        ) {
+                            FitText(
+                                label, MaterialTheme.typography.labelLarge, MaterialTheme.colorScheme.onSurface,
+                                sharedSize = sizeLabel.also { if (it.value == androidx.compose.ui.unit.TextUnit.Unspecified) it.value = MaterialTheme.typography.labelLarge.fontSize },
+                            )
+                        }
                     }
                 }
                 Spacer(Modifier.height(12.dp))
@@ -111,6 +117,8 @@ fun SettingsScreen(vm: AppViewModel) {
                 Spacer(Modifier.height(18.dp))
                 Text("Colour palette", style = MaterialTheme.typography.titleSmall)
                 Spacer(Modifier.height(10.dp))
+                val swatchLabel = remember(s.textSize) { mutableStateOf(androidx.compose.ui.unit.TextUnit.Unspecified) }
+                if (swatchLabel.value == androidx.compose.ui.unit.TextUnit.Unspecified) swatchLabel.value = MaterialTheme.typography.labelSmall.fontSize
                 Row(horizontalArrangement = Arrangement.spacedBy(10.dp), modifier = Modifier.fillMaxWidth()) {
                     Palettes.forEach { p ->
                         Swatch(
@@ -118,6 +126,7 @@ fun SettingsScreen(vm: AppViewModel) {
                             selected = s.palette == p.id,
                             label = p.name,
                             modifier = Modifier.weight(1f),
+                            sharedSize = swatchLabel,
                         ) { vm.updateSettings { copy(palette = p.id) } }
                     }
                 }
@@ -245,7 +254,7 @@ private fun ToggleRow(title: String, subtitle: String, checked: Boolean, onChang
 }
 
 @Composable
-private fun Swatch(brush: Brush, selected: Boolean, label: String, modifier: Modifier, onClick: () -> Unit) {
+private fun Swatch(brush: Brush, selected: Boolean, label: String, modifier: Modifier, sharedSize: androidx.compose.runtime.MutableState<androidx.compose.ui.unit.TextUnit>, onClick: () -> Unit) {
     Column(modifier.clip(RoundedCornerShape(12.dp)).clickable(onClick = onClick), horizontalAlignment = Alignment.CenterHorizontally) {
         var m = Modifier.size(40.dp).clip(CircleShape).background(brush)
         if (selected) m = m.border(3.dp, MaterialTheme.colorScheme.onSurface, CircleShape)
@@ -253,6 +262,6 @@ private fun Swatch(brush: Brush, selected: Boolean, label: String, modifier: Mod
             if (selected) Icon(Icons.Rounded.Check, contentDescription = "Selected", tint = Color.White)
         }
         Spacer(Modifier.height(4.dp))
-        FitText(label, MaterialTheme.typography.labelSmall, MaterialTheme.colorScheme.onSurface)
+        FitText(label, MaterialTheme.typography.labelSmall, MaterialTheme.colorScheme.onSurface, sharedSize = sharedSize)
     }
 }

@@ -137,9 +137,15 @@ class ScreenshotTest {
     fun extraLargeText() {
         rule.runOnUiThread {
             vm.dismissOnboarding()
-            vm.updateSettings { copy(textSize = 2, highContrast = true) }
+            vm.updateSettings { copy(textSize = 2, highContrast = true, themeMode = 2, palette = "safari") }
         }
+        // Also turn up the phone's own font size, as many older players do.
+        org.robolectric.RuntimeEnvironment.setFontScale(1.3f)
+        rule.activityRule.scenario.recreate()
+        rule.waitForIdle()
         shot("30_home_xl")
+        rule.onNodeWithText("Play Random Theme").performScrollTo()
+        shot("30b_home_xl_quickplay")
         rule.onNodeWithContentDescription("Settings").performClick()
         shot("31_settings_xl")
         rule.runOnUiThread { vm.back() }

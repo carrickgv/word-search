@@ -10,6 +10,7 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
@@ -45,6 +46,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -126,12 +128,12 @@ fun HomeScreen(vm: AppViewModel) {
                     Spacer(Modifier.height(14.dp))
                     Button(
                         onClick = { vm.quickPlay() },
-                        modifier = Modifier.fillMaxWidth().height(56.dp),
+                        modifier = Modifier.fillMaxWidth().heightIn(min = 56.dp),
                         shape = RoundedCornerShape(18.dp),
                     ) {
                         Icon(Icons.Rounded.PlayArrow, contentDescription = null)
                         Spacer(Modifier.width(8.dp))
-                        Text("Play Random Theme", fontSize = 17.sp)
+                        Text("Play Random Theme", fontSize = 17.sp, textAlign = TextAlign.Center)
                     }
                 }
             }
@@ -221,10 +223,10 @@ private fun DailyCard(vm: AppViewModel) {
             } else {
                 Button(
                     onClick = { vm.startDaily() },
-                    modifier = Modifier.fillMaxWidth().height(52.dp),
+                    modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp),
                     shape = RoundedCornerShape(16.dp),
                 ) {
-                    Text("Play Today's Puzzle", fontSize = 16.sp)
+                    Text("Play Today's Puzzle", fontSize = 16.sp, textAlign = TextAlign.Center)
                 }
             }
         }
