@@ -22,6 +22,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.SideEffect
@@ -67,7 +68,8 @@ fun WordSeekerApp(vm: AppViewModel, onExit: () -> Unit) {
     val forward = vm.backStack.size >= lastDepth[0]
     lastDepth[0] = vm.backStack.size
 
-    Box(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background)) {
+    // A Surface (not a plain Box) so text everywhere gets the theme's onBackground colour.
+    Surface(Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
         AnimatedContent(
             targetState = screen,
             transitionSpec = {

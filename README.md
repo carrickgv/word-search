@@ -2,6 +2,11 @@
 
 A polished, offline word search game for Android, built with Kotlin and Jetpack Compose.
 
+<p>
+  <img src="docs/home.png" width="180"> <img src="docs/game.png" width="180"> <img src="docs/complete.png" width="180">
+  <img src="docs/themes.png" width="180"> <img src="docs/daily.png" width="180"> <img src="docs/dark.png" width="180">
+</p>
+
 ## Install
 
 1. Open the repository's **Releases** page on your phone and download the newest `WordSeeker-*.apk`
@@ -31,6 +36,9 @@ Requires Android 8.0 (API 26) or newer.
 ./gradlew testReleaseUnitTest assembleRelease
 # APK: app/build/outputs/apk/release/app-release.apk
 ```
+
+`./gradlew testDebugUnitTest` also runs Robolectric screenshot tests that play through the real UI
+with swipe and tap gestures and save each screen to `app/build/screenshots/`.
 
 Needs JDK 17+ and the Android SDK (platform 35). To sign with your own key, set
 `KEYSTORE_FILE`, `KEYSTORE_PASSWORD`, `KEY_ALIAS` and `KEY_PASSWORD`. Without them, the bundled

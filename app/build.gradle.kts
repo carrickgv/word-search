@@ -48,6 +48,16 @@ android {
     buildFeatures {
         compose = true
     }
+
+    testOptions {
+        unitTests.isIncludeAndroidResources = true
+    }
+}
+
+tasks.withType<Test>().configureEach {
+    // Screenshot tests (src/testDebug) write PNGs to app/build/screenshots.
+    systemProperty("roborazzi.test.record", "true")
+    maxHeapSize = "2g"
 }
 
 kotlin {
@@ -71,4 +81,12 @@ dependencies {
     implementation("androidx.lifecycle:lifecycle-viewmodel-compose:2.8.7")
 
     testImplementation("junit:junit:4.13.2")
+
+    // JVM screenshot tests of the real UI (debug variant only).
+    testDebugImplementation("org.robolectric:robolectric:4.15.1")
+    testDebugImplementation("io.github.takahirom.roborazzi:roborazzi:1.43.0")
+    testDebugImplementation("io.github.takahirom.roborazzi:roborazzi-compose:1.43.0")
+    testDebugImplementation(composeBom)
+    testDebugImplementation("androidx.compose.ui:ui-test-junit4")
+    debugImplementation("androidx.compose.ui:ui-test-manifest")
 }
