@@ -24,6 +24,7 @@ import androidx.compose.material3.Button
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.remember
@@ -101,9 +102,16 @@ fun WordSafariApp(vm: AppViewModel, onExit: () -> Unit) {
                     Tip("🎯", "Prefer tapping? Tap the first letter, then the last.")
                     Tip("💡", "Hints circle a word's first letter. Earn more by solving puzzles.")
                     Tip("📅", "A fresh daily puzzle every day — build your streak!")
+                    Tip("🔍", "Letters too small? Choose a bigger text size any time in Settings.")
                 }
             },
             confirmButton = { Button(onClick = { vm.dismissOnboarding() }) { Text("Let's play") } },
+            dismissButton = {
+                TextButton(onClick = {
+                    vm.updateSettings { copy(textSize = 1, highContrast = true) }
+                    vm.dismissOnboarding()
+                }) { Text("Larger text") }
+            },
         )
     }
 }

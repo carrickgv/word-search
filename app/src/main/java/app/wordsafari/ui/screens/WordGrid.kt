@@ -25,7 +25,9 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.lerp
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.StrokeCap
+import androidx.compose.ui.unit.sp
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.input.pointer.pointerInput
@@ -59,6 +61,8 @@ private val DIR_DR = intArrayOf(0, 1, 1, 1, 0, -1, -1, -1)
 fun WordGrid(
     state: GameState,
     hapticsOn: Boolean,
+    letterFill: Float = 0.5f,
+    highContrast: Boolean = false,
     onSubmit: (Selection) -> Int?,
     onPreview: (String?) -> Unit,
     modifier: Modifier = Modifier,
@@ -114,11 +118,12 @@ fun WordGrid(
     ) {
         val density = LocalDensity.current
         val cellPx = with(density) { maxWidth.toPx() } / n
+        // Size from pixels directly so the user's font scale doesn't push letters out of their squares.
         val letterStyle = TextStyle(
-            fontSize = with(density) { (cellPx * 0.5f).toSp() },
-            fontWeight = FontWeight.Bold,
+            fontSize = (cellPx * letterFill / density.density / density.fontScale).sp,
+            fontWeight = if (highContrast) FontWeight.Black else FontWeight.Bold,
         )
-        val layouts = remember(cellPx) {
+        val layouts = remember(cellPx, letterFill, highContrast, density) {
             ('A'..'Z').associateWith { textMeasurer.measure(it.toString(), letterStyle) }
         }
 
@@ -236,6 +241,7 @@ fun WordGrid(
                 val ctr = center(cell)
                 val color = when {
                     cell in dragCells -> scheme.primary
+                    highContrast -> if (dark) Color.White else Color.Black
                     cell in foundCells -> scheme.onSurface
                     else -> scheme.onSurface.copy(alpha = 0.85f)
                 }

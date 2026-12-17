@@ -36,6 +36,12 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import androidx.compose.ui.text.TextStyle
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.draw.drawWithContent
 import app.wordsafari.game.Difficulty
 import app.wordsafari.ui.theme.LocalExtraColors
 
@@ -80,6 +86,25 @@ fun ScreenTopBar(title: String, onBack: () -> Unit, actions: @Composable RowScop
     }
 }
 
+/** Single-line text that steps its size down to fit, so large text settings never wrap or clip labels. */
+@Composable
+fun FitText(text: String, style: TextStyle, color: Color, modifier: Modifier = Modifier) {
+    var fontSize by remember(text, style) { mutableStateOf(style.fontSize) }
+    var ready by remember(text, style) { mutableStateOf(false) }
+    Text(
+        text,
+        modifier = modifier.drawWithContent { if (ready) drawContent() },
+        style = style.copy(fontSize = fontSize),
+        color = color,
+        maxLines = 1,
+        softWrap = false,
+        textAlign = TextAlign.Center,
+        onTextLayout = { result ->
+            if (result.didOverflowWidth && fontSize.value > 6f) fontSize = (fontSize.value - 0.5f).sp else ready = true
+        },
+    )
+}
+
 @Composable
 fun DifficultySelector(selected: Difficulty, onSelect: (Difficulty) -> Unit, modifier: Modifier = Modifier) {
     Surface(
@@ -96,10 +121,10 @@ fun DifficultySelector(selected: Difficulty, onSelect: (Difficulty) -> Unit, mod
                         .clip(RoundedCornerShape(12.dp))
                         .background(if (isSel) MaterialTheme.colorScheme.primary else Color.Transparent)
                         .clickable { onSelect(d) }
-                        .padding(vertical = 10.dp),
+                        .padding(vertical = 10.dp, horizontal = 4.dp),
                     contentAlignment = Alignment.Center,
                 ) {
-                    Text(
+                    FitText(
                         d.label,
                         style = MaterialTheme.typography.labelLarge,
                         color = if (isSel) MaterialTheme.colorScheme.onPrimary else MaterialTheme.colorScheme.onSurfaceVariant,

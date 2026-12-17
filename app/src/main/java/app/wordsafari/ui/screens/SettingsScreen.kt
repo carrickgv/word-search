@@ -44,8 +44,13 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import app.wordsafari.ui.theme.LocalExtraColors
 import app.wordsafari.ui.AppViewModel
+import app.wordsafari.ui.components.FitText
 import app.wordsafari.ui.components.ScreenTopBar
 import app.wordsafari.ui.theme.DYNAMIC_PALETTE
 import app.wordsafari.ui.theme.Palettes
@@ -65,6 +70,30 @@ fun SettingsScreen(vm: AppViewModel) {
                 .align(Alignment.CenterHorizontally),
             verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
+            Section("Easier reading") {
+                Text("Text size", style = MaterialTheme.typography.titleSmall)
+                Spacer(Modifier.height(8.dp))
+                val sizes = listOf("Standard", "Large", "Extra large")
+                SingleChoiceSegmentedButtonRow(Modifier.fillMaxWidth()) {
+                    sizes.forEachIndexed { i, label ->
+                        SegmentedButton(
+                            selected = s.textSize == i,
+                            onClick = { vm.updateSettings { copy(textSize = i) } },
+                            shape = SegmentedButtonDefaults.itemShape(i, sizes.size),
+                            icon = {},
+                        ) { FitText(label, MaterialTheme.typography.labelLarge, MaterialTheme.colorScheme.onSurface) }
+                    }
+                }
+                Spacer(Modifier.height(12.dp))
+                LetterPreview(fill = s.letterFill, highContrast = s.highContrast)
+                Spacer(Modifier.height(8.dp))
+                ToggleRow(
+                    "Bold, high-contrast letters",
+                    "Heavier, darker letters in the puzzle grid",
+                    s.highContrast,
+                ) { vm.updateSettings { copy(highContrast = it) } }
+            }
+
             Section("Appearance") {
                 Text("Theme", style = MaterialTheme.typography.titleSmall)
                 Spacer(Modifier.height(8.dp))
@@ -75,7 +104,8 @@ fun SettingsScreen(vm: AppViewModel) {
                             selected = s.themeMode == i,
                             onClick = { vm.updateSettings { copy(themeMode = i) } },
                             shape = SegmentedButtonDefaults.itemShape(i, modes.size),
-                        ) { Text(label) }
+                            icon = {},
+                        ) { FitText(label, MaterialTheme.typography.labelLarge, MaterialTheme.colorScheme.onSurface) }
                     }
                 }
                 Spacer(Modifier.height(18.dp))
@@ -113,7 +143,8 @@ fun SettingsScreen(vm: AppViewModel) {
                         "• Or tap the first letter, then tap the last letter.\n" +
                         "• Stuck? A hint circles the first letter of a hidden word.\n" +
                         "• Earn hints by finishing puzzles: +1 per puzzle, +1 for 3 stars, +2 for today's daily.\n" +
-                        "• Stars: ★★★ for no hints within the par time.",
+                        "• Stars: ★★★ for no hints within the par time.\n" +
+                        "• Hard to read? Use Easier reading at the top of this page.",
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
@@ -150,6 +181,36 @@ fun SettingsScreen(vm: AppViewModel) {
             },
             dismissButton = { TextButton(onClick = { confirmReset = false }) { Text("Cancel") } },
         )
+    }
+}
+
+/** A strip of puzzle squares showing how big the grid letters will be. */
+@Composable
+private fun LetterPreview(fill: Float, highContrast: Boolean) {
+    val density = LocalDensity.current
+    val cell = 44.dp
+    val fontSize = with(density) { (cell.toPx() * fill / density.density / density.fontScale).sp }
+    val color = if (highContrast) {
+        if (LocalExtraColors.current.isDark) Color.White else Color.Black
+    } else MaterialTheme.colorScheme.onSurface.copy(alpha = 0.85f)
+    Surface(shape = RoundedCornerShape(16.dp), color = MaterialTheme.colorScheme.surfaceContainerHigh, modifier = Modifier.fillMaxWidth()) {
+        Row(Modifier.padding(8.dp), horizontalArrangement = Arrangement.Center) {
+            "SAFARI".forEachIndexed { i, ch ->
+                Box(
+                    Modifier
+                        .size(cell)
+                        .background(if (i in 1..4) Color(0xFFFFC527).copy(alpha = 0.5f) else Color.Transparent),
+                    contentAlignment = Alignment.Center,
+                ) {
+                    Text(
+                        ch.toString(),
+                        fontSize = fontSize,
+                        color = color,
+                        fontWeight = if (highContrast) FontWeight.Black else FontWeight.Bold,
+                    )
+                }
+            }
+        }
     }
 }
 
@@ -192,6 +253,6 @@ private fun Swatch(brush: Brush, selected: Boolean, label: String, modifier: Mod
             if (selected) Icon(Icons.Rounded.Check, contentDescription = "Selected", tint = Color.White)
         }
         Spacer(Modifier.height(4.dp))
-        Text(label, style = MaterialTheme.typography.labelSmall, maxLines = 1)
+        FitText(label, MaterialTheme.typography.labelSmall, MaterialTheme.colorScheme.onSurface)
     }
 }

@@ -28,6 +28,7 @@ Requires Android 8.0 (API 26) or newer.
 - **Star ratings, best times and stats** per difficulty, favourite themes, time played.
 - **Auto-save and resume**, pause screen that hides the grid, and the timer stops in the background.
 - **6 colour palettes plus Material You**, light, dark or system theme, haptics, keep-screen-on, landscape and tablet layouts.
+- **Easier reading**: Standard / Large / Extra large text (grid letters up to 3× bigger, and all app text scaled), plus bold high-contrast letters. Offered on the welcome screen too.
 - No ads, no tracking, no network access needed.
 
 ## Build locally

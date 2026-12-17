@@ -7,6 +7,9 @@ import androidx.activity.SystemBarStyle
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.viewModels
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.unit.Density
 import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
 import app.wordsafari.ui.AppViewModel
 import app.wordsafari.ui.WordSafariApp
@@ -24,7 +27,13 @@ class MainActivity : ComponentActivity() {
         )
         setContent {
             WordSafariTheme(themeMode = vm.settings.themeMode, paletteId = vm.settings.palette) {
-                WordSafariApp(vm, onExit = { finish() })
+                // The in-app text size setting scales every piece of text on top of the system setting.
+                val base = LocalDensity.current
+                CompositionLocalProvider(
+                    LocalDensity provides Density(base.density, base.fontScale * vm.settings.fontScale)
+                ) {
+                    WordSafariApp(vm, onExit = { finish() })
+                }
             }
         }
     }

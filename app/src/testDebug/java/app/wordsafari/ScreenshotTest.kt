@@ -134,6 +134,28 @@ class ScreenshotTest {
     }
 
     @Test
+    fun extraLargeText() {
+        rule.runOnUiThread {
+            vm.dismissOnboarding()
+            vm.updateSettings { copy(textSize = 2, highContrast = true) }
+        }
+        shot("30_home_xl")
+        rule.onNodeWithContentDescription("Settings").performClick()
+        shot("31_settings_xl")
+        rule.runOnUiThread { vm.back() }
+        rule.runOnUiThread { vm.setDifficulty(app.wordsafari.game.Difficulty.EXPERT) }
+        rule.runOnUiThread { vm.startCategory(WordBank.categories.first()) }
+        rule.waitForIdle()
+        swipeWord(0)
+        assertEquals(1, vm.game!!.found.size)
+        shot("32_game_xl_expert")
+        rule.runOnUiThread { vm.goHome(); vm.setDifficulty(app.wordsafari.game.Difficulty.EASY) }
+        rule.runOnUiThread { vm.startCategory(WordBank.categories.first()) }
+        swipeWord(0)
+        shot("33_game_xl_easy")
+    }
+
+    @Test
     fun darkThemeAndDaily() {
         rule.runOnUiThread { vm.dismissOnboarding() }
         rule.runOnUiThread { vm.updateSettings { copy(themeMode = 2, palette = "grape") } }

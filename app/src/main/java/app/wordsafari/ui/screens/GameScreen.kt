@@ -150,6 +150,9 @@ fun GameScreen(vm: AppViewModel) {
                     GridCard(
                         g = g,
                         hapticsOn = settings.haptics,
+                        letterFill = settings.letterFill,
+                        highContrast = settings.highContrast,
+                        compact = settings.textSize > 0,
                         onSubmit = { sel ->
                             vm.submit(sel)?.also { lastFound = g.puzzle.words[it].display }
                         },
@@ -172,7 +175,7 @@ fun GameScreen(vm: AppViewModel) {
                         StatusLine(g, preview, lastFound)
                         gridBlock(
                             Modifier
-                                .padding(horizontal = 12.dp)
+                                .padding(horizontal = if (settings.textSize > 0) 4.dp else 12.dp)
                                 .widthIn(max = 560.dp)
                                 .align(Alignment.CenterHorizontally)
                         )
@@ -275,6 +278,9 @@ private fun StatusLine(g: GameState, preview: String?, lastFound: String?) {
 private fun GridCard(
     g: GameState,
     hapticsOn: Boolean,
+    letterFill: Float,
+    highContrast: Boolean,
+    compact: Boolean,
     onSubmit: (app.wordsafari.game.Selection) -> Int?,
     onPreview: (String?) -> Unit,
     onResume: () -> Unit,
@@ -285,7 +291,7 @@ private fun GridCard(
         shape = RoundedCornerShape(24.dp),
         color = MaterialTheme.colorScheme.surfaceContainerLowest,
     ) {
-        Box(Modifier.padding(8.dp), contentAlignment = Alignment.Center) {
+        Box(Modifier.padding(if (compact) 3.dp else 8.dp), contentAlignment = Alignment.Center) {
             if (g.paused) {
                 Box(Modifier.aspectRatio(1f).fillMaxWidth(), contentAlignment = Alignment.Center) {
                     Column(horizontalAlignment = Alignment.CenterHorizontally) {
@@ -305,7 +311,14 @@ private fun GridCard(
                     }
                 }
             } else {
-                WordGrid(state = g, hapticsOn = hapticsOn, onSubmit = onSubmit, onPreview = onPreview)
+                WordGrid(
+                    state = g,
+                    hapticsOn = hapticsOn,
+                    letterFill = letterFill,
+                    highContrast = highContrast,
+                    onSubmit = onSubmit,
+                    onPreview = onPreview,
+                )
             }
         }
     }

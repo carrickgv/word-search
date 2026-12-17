@@ -21,7 +21,16 @@ data class Settings(
     val showTimer: Boolean = true,
     val keepScreenOn: Boolean = true,
     val lastDifficulty: Difficulty = Difficulty.MEDIUM,
-)
+    /** 0 = standard, 1 = large, 2 = extra large */
+    val textSize: Int = 0,
+    val highContrast: Boolean = false,
+) {
+    /** Multiplier applied on top of the system font scale for all app text. */
+    val fontScale: Float get() = when (textSize) { 1 -> 1.2f; 2 -> 1.4f; else -> 1f }
+
+    /** Grid letter height as a fraction of a grid square. */
+    val letterFill: Float get() = when (textSize) { 1 -> 0.62f; 2 -> 0.72f; else -> 0.5f }
+}
 
 data class DifficultyStats(val solved: Int = 0, val bestTime: Int = 0, val totalTime: Int = 0) {
     val averageTime: Int get() = if (solved == 0) 0 else totalTime / solved
@@ -88,6 +97,8 @@ class Storage(context: Context) {
         showTimer = prefs.getBoolean("showTimer", true),
         keepScreenOn = prefs.getBoolean("keepScreenOn", true),
         lastDifficulty = difficultyOf(prefs.getString("lastDifficulty", null)) ?: Difficulty.MEDIUM,
+        textSize = prefs.getInt("textSize", 0).coerceIn(0, 2),
+        highContrast = prefs.getBoolean("highContrast", false),
     )
 
     fun saveSettings(s: Settings) {
@@ -98,6 +109,8 @@ class Storage(context: Context) {
             .putBoolean("showTimer", s.showTimer)
             .putBoolean("keepScreenOn", s.keepScreenOn)
             .putString("lastDifficulty", s.lastDifficulty.name)
+            .putInt("textSize", s.textSize)
+            .putBoolean("highContrast", s.highContrast)
             .apply()
     }
 
