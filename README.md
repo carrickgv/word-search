@@ -1,0 +1,37 @@
+# Word Seeker
+
+A polished, offline word search game for Android, built with Kotlin and Jetpack Compose.
+
+## Install
+
+1. Open the repository's **Releases** page on your phone and download the newest `WordSeeker-*.apk`
+   (or grab the `WordSeeker-apk` artifact from the latest **Actions → Build APK** run).
+2. Open the file. If Android asks, allow your browser/file manager to "install unknown apps".
+3. Every new build is signed with the same key, so it installs as an update over the old one and keeps your progress.
+
+Requires Android 8.0 (API 26) or newer.
+
+## Features
+
+- **Smooth swipe selection** in all 8 directions, with snapping so a wobbly diagonal still lands; or tap the first and last letter.
+- **Highlighter capsules** in a rotating palette, animated as each word is found, plus a live letter preview while dragging.
+- **24 themed word packs** (Animals, Space, Myths & Legends, Gems, Careers, Tech and more), roughly 900 words in total.
+- **4 difficulties**: Easy 8×8 (across and down), Medium 10×10 (adds diagonals), Hard 12×12 (backwards words), Expert 15×15 (decoy fragments).
+- **Daily challenge** that gets harder through the week, with streaks and a calendar archive for catching up on missed days.
+- **Create your own** puzzles from any word list (spelling lists, party names, and so on), saved for replay.
+- **Hints** that circle a word's first letter. You earn them by solving puzzles, with bonuses for 3 stars and the daily.
+- **Star ratings, best times and stats** per difficulty, favourite themes, time played.
+- **Auto-save and resume**, pause screen that hides the grid, and the timer stops in the background.
+- **6 colour palettes plus Material You**, light, dark or system theme, haptics, keep-screen-on, landscape and tablet layouts.
+- No ads, no tracking, no network access needed.
+
+## Build locally
+
+```bash
+./gradlew testReleaseUnitTest assembleRelease
+# APK: app/build/outputs/apk/release/app-release.apk
+```
+
+Needs JDK 17+ and the Android SDK (platform 35). To sign with your own key, set
+`KEYSTORE_FILE`, `KEYSTORE_PASSWORD`, `KEY_ALIAS` and `KEY_PASSWORD`. Without them, the bundled
+`app/sideload.keystore` is used. That key is meant only for sideloading, not for Play Store publishing.
